@@ -33,12 +33,12 @@ public interface OsobaRepository extends JpaRepository<Osoba, Long> {
     /**
      * Vyhledá všechny osoby, které se narodily v daný den nebo dříve.
      */
-    Page<Osoba> findByDatumNarozeniBefore(LocalDate datum, Pageable pageable);
+    Page<Osoba> findByDatumNarozeniBeforeOrderByDatumNarozeniDesc(LocalDate datum, Pageable pageable);
 
     /**
      * Vyhledá všechny osoby, jejichž příjmení začíná na uvedený text.
      */
-    Page<Osoba> findByPrijmeniStartingWithIgnoreCase(String prijmeni, Pageable pageable);
+    Page<Osoba> findByPrijmeniStartingWithIgnoreCaseOrderByPrijmeniAscJmenoAscDatumNarozeniAsc(String prijmeni, Pageable pageable);
 
     /**
      * Vyhledá všechny osoby, které se narodily v rozmezí zadaných let.

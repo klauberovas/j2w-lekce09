@@ -8,6 +8,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+
 /**
  * Služba pro práci s osobami a adresami.
  */
@@ -25,6 +27,28 @@ public class OsobaService {
      */
     public Page<Osoba> seznamOsob(Pageable pageable) {
         return osobaRepository.findAll(pageable);
+    }
+
+    /**
+     * Vrací stránkovaný seznam všech osob, jejichž příjmeí začíná na zadaný text seřazených podle příjmení a jména.
+     */
+    public Page<Osoba> seznamOsobDlePrijmeni(String zacatekPrijmeni, Pageable pageable) {
+        return osobaRepository.findByPrijmeniStartingWithIgnoreCaseOrderByPrijmeniAscJmenoAscDatumNarozeniAsc(zacatekPrijmeni, pageable);
+    }
+
+    /**
+     * Vrací stránkovaný seznam všech osob dle zadané obce.
+     */
+    public Page<Osoba> seznamOsobDleObce(String obec, Pageable pageable) {
+        return osobaRepository.findOsobaByAdresa_Obec(obec, pageable);
+    }
+
+    /**
+     * Vrací stránkovaný seznam všech osob, které dosáhli daného věku.
+     */
+    public Page<Osoba> seznamOsobDleVeku(int vek, Pageable pageable) {
+        LocalDate date = LocalDate.now().minusYears(vek);
+        return osobaRepository.findByDatumNarozeniBeforeOrderByDatumNarozeniDesc(date, pageable);
     }
 
     /**
